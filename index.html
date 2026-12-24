@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#191b23" />
+    <meta name="description" content="Field Task Reality Check - a review-ready voice and vision copilot for frontline workers." />
+    <title>Field Task Reality Check</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#overview" aria-label="Field Task Reality Check home">
+          <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+          <span><strong>reality</strong><small>CHECK / FIELD COPILOT</small></span>
+        </a>
+        <div class="topbar-right">
+          <span class="live-status"><i></i> Demo mode</span>
+          <button class="icon-btn" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><b></b></button>
+          <div class="avatar" aria-label="Signed in as Asha Rao">AR</div>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="sidebar">
+          <div class="workspace-switcher"><span class="workspace-dot"></span><span><strong>Field Ops / North</strong><small>Active workspace</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></div>
+          <nav class="side-nav" aria-label="Main navigation">
+            <a class="active" href="#overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</a>
+            <a href="#evidence"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 3v4m8-4v4M7 12h.01M12 12h.01M17 12h.01M7 16h.01M12 16h.01"/></svg>Task board <span class="nav-count">3</span></a>
+            <a href="#dossier"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM9 11h6M9 15h6M9 7h3"/></svg>Review dossiers</a>
+            <a href="#audit"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 16v-4m4 4V8m4 8V6"/></svg>Audit trail</a>
+          </nav>
+          <div class="sidebar-spacer"></div>
+          <div class="authority-card"><div class="shield"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.4-3 8.3-7 10-4-1.7-7-5.6-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div><div><strong>Safe boundary on</strong><p>Professional conclusions always go to an expert reviewer.</p></div></div>
+          <button class="help-link"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 1 1 4 1.7c-1 .7-1.7 1-1.7 2.3M12 16.5v.1"/></svg>How Reality Check works</button>
+        </aside>
+
+        <main class="main-content" id="overview">
+          <section class="hero-row">
+            <div><div class="eyebrow"><span class="eyebrow-dot"></span> FIELD TASK / FT-2048 <span class="muted">•</span> <span class="mono">LIVE SESSION</span></div><h1>Good morning, Asha <span class="wave">✦</span></h1><p>Let's turn today's field notes into a clear, review-ready task dossier.</p></div>
+            <div class="hero-actions"><button class="ghost-btn" id="resetBtn"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.5M4 4v4.5h4.5"/></svg>Reset demo</button><button class="primary-btn" id="generateTop"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg>Generate dossier</button></div>
+          </section>
+
+          <section class="metrics-grid" aria-label="Session status">
+            <article class="metric-card"><div class="metric-label">TASK PROGRESS <span class="info">i</span></div><div class="metric-value"><strong id="progressValue">67</strong><span>%</span></div><div class="progress-track"><i id="progressBar" style="width:67%"></i></div><small><span class="green">2 completed</span> of 3 checklist steps</small></article>
+            <article class="metric-card"><div class="metric-label">EVIDENCE QUALITY <span class="quality-chip">Good</span></div><div class="metric-value"><strong id="confidenceValue">84</strong><span>%</span></div><div class="confidence-line"><span class="dot-green"></span>Strong signal <span class="muted">•</span> 1 item to clarify</div><small>Based on 5 linked observations</small></article>
+            <article class="metric-card warning-card"><div class="metric-label">OPEN ISSUES <span class="warning-chip">Needs attention</span></div><div class="metric-value"><strong id="issueValue">1</strong><span class="unit"> unresolved</span></div><div class="issue-link" id="issueJump">View contradiction <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div><small>Will be surfaced in the dossier</small></article>
+          </section>
+
+          <section class="workspace-grid">
+            <div class="primary-column">
+              <div class="section-heading"><div><div class="eyebrow yellow">GUIDED WORKFLOW</div><h2>Site readiness check</h2></div><div class="task-meta"><span class="task-tag">SERVICE TASK</span><span class="mono">Updated 2m ago</span></div></div>
+              <div class="task-card">
+                <div class="task-card-header"><div class="task-title-wrap"><span class="task-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 3v4m8-4v4M7 12h.01M12 12h.01M17 12h.01M7 16h.01M12 16h.01"/></svg></span><div><h3>Retail kiosk installation</h3><p>Confirm the kiosk is ready for handover at <strong>Shivaji Market · Pune</strong></p></div></div><span class="status-pill"><i></i>In progress</span></div>
+                <div class="checklist" id="checklist">
+                  <div class="check-step done" data-step="0"><button class="check-box" aria-label="Mark site identity complete"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></button><div class="step-copy"><div class="step-top"><strong>Verify site identity</strong><span class="step-state">Complete</span></div><p>Location, store code and contact matched the task pack.</p><div class="observation"><span class="obs-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 3v4m8-4v4M7 12h.01M12 12h.01M17 12h.01"/></svg></span><span><b>Observation captured</b><small>Store code: SM-PN-048 · Photo 01</small></span><span class="confidence">98%</span></div></div></div>
+                  <div class="check-step done" data-step="1"><button class="check-box" aria-label="Mark power check complete"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></button><div class="step-copy"><div class="step-top"><strong>Check power &amp; network</strong><span class="step-state">Complete</span></div><p>Confirm indicator lights and run the supplied connectivity test.</p><div class="observation"><span class="obs-icon"><svg viewBox="0 0 24 24"><path d="M7 17a7 7 0 0 1 10 0M4 13a11 11 0 0 1 16 0M12 20h.01"/></svg></span><span><b>Observation captured</b><small>Green status light · Audio note 02</small></span><span class="confidence">91%</span></div></div></div>
+                  <div class="check-step active-step" data-step="2"><button class="check-box" aria-label="Mark safety signage complete"><span>3</span></button><div class="step-copy"><div class="step-top"><strong>Inspect safety signage</strong><span class="step-state current">Current step</span></div><p>Capture a clear image of the safety label and read the installation date aloud.</p><div class="step-actions"><button class="secondary-btn" id="captureBtn"><svg viewBox="0 0 24 24"><path d="M4 7h4l1.5-2h5L16 7h4v12H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg>Capture evidence</button><button class="text-btn" id="skipBtn">Mark as missing <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div></div></div>
+                </div>
+                <div class="task-footer"><span><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>Rules applied: <b>3</b></span><span class="footer-divider"></span><span><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>Evidence linked: <b id="linkedCount">5</b></span><button class="more-btn" aria-label="More task options">•••</button></div>
+              </div>
+
+              <div class="section-heading evidence-heading" id="evidence"><div><div class="eyebrow yellow">MULTIMODAL EVIDENCE</div><h2>What the copilot can see</h2></div><button class="text-btn" id="viewAll">View all evidence <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
+              <div class="evidence-grid" id="evidenceGrid">
+                <article class="evidence-card"><div class="evidence-preview preview-photo"><span class="preview-label">PHOTO 01</span><div class="mock-shelf"><i></i><i></i><i></i></div><span class="store-code">SM-PN-048</span></div><div class="evidence-body"><div><strong>Storefront match</strong><small>Supports site identity</small></div><span class="confidence">98%</span></div></article>
+                <article class="evidence-card"><div class="evidence-preview preview-audio"><span class="preview-label">AUDIO 02</span><div class="waveform">▂▅▃▇▅▂▆▃▅▇▂▅▃▆▂▇▅</div><span class="audio-time">00:18</span></div><div class="evidence-body"><div><strong>Power status note</strong><small>Hindi + English transcript</small></div><span class="confidence">91%</span></div></article>
+                <article class="evidence-card missing-card"><div class="evidence-preview preview-missing"><span class="preview-label">PHOTO 03</span><div class="blur-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 15l3-3 2 2 2-3 3 4"/><circle cx="9" cy="9" r="1.2"/></svg></div><span>Image is blurred</span></div><div class="evidence-body"><div><strong>Safety label</strong><small class="orange-text">Needs a clearer image</small></div><span class="confidence low">42%</span></div></article>
+                <button class="add-evidence" id="addEvidence"><span>+</span><strong>Add evidence</strong><small>Photo, voice note or document</small></button>
+              </div>
+            </div>
+
+            <aside class="right-column">
+              <div class="panel review-panel" id="dossier"><div class="panel-header"><div><div class="eyebrow yellow">LIVE REVIEW</div><h2>Reality check</h2></div><span class="score-ring"><b>84</b><small>/100</small></span></div><div class="review-summary"><div class="summary-icon"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></div><div><strong>Mostly ready for review</strong><p>Two task steps are supported. One observation needs clarification before handover.</p></div></div><div class="review-list"><div><span class="review-dot good"></span><span>Mandatory fields present</span><b>Pass</b></div><div><span class="review-dot good"></span><span>Evidence linked to facts</span><b>Pass</b></div><div class="review-row-warning" id="contradictionRow"><span class="review-dot warn"></span><span>Safety date is readable</span><b>Review</b><button class="inline-action" id="resolveBtn">Resolve</button></div><div><span class="review-dot neutral"></span><span>Expert escalation needed</span><b>No</b></div></div><button class="wide-btn" id="reviewBtn">Review unresolved issue <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
+              <div class="panel signal-panel"><div class="panel-header compact"><div><div class="eyebrow yellow">VOICE SIGNAL</div><h2>Understood in Hinglish</h2></div><span class="signal-live"><i></i> Listening</span></div><div class="transcript"><div class="quote-mark">“</div><p>Light green hai, network bhi aa raha hai. <em>Label thoda blur hai, main dobara photo leti hoon.</em></p><div class="transcript-meta"><span><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7v10m8-10v10M5 10v4m14-4v4"/></svg> Audio 02</span><span>Hindi + English</span><span>00:18</span></div></div><div class="language-row"><span class="language-chip">HI</span><span class="language-chip">EN</span><span class="language-chip muted-chip">Noise 12%</span><button class="more-btn" aria-label="Transcript options">•••</button></div></div>
+              <div class="panel rules-panel"><div class="panel-header compact"><div><div class="eyebrow yellow">VALIDATION RULES</div><h2>Deterministic checks</h2></div><span class="rule-count">3 / 3 active</span></div><div class="rule-list"><label><span class="rule-check checked"><input type="checkbox" checked /><i></i></span><span><strong>Required evidence</strong><small>Every field must have a source</small></span></label><label><span class="rule-check checked"><input type="checkbox" checked /><i></i></span><span><strong>Contradiction scan</strong><small>Flag conflicting observations</small></span></label><label><span class="rule-check checked"><input type="checkbox" checked /><i></i></span><span><strong>Authority boundary</strong><small>Escalate regulated conclusions</small></span></label></div></div>
+              <div class="audit-mini" id="audit"><span class="audit-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 12h14M5 17h14"/></svg></span><span><strong>Audit trail is recording</strong><small>Last event 00:18 ago · 8 events logged</small></span><svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div>
+            </aside>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon">✓</span><span id="toastText">Evidence linked to the current step.</span></div>
+    <div class="modal-backdrop" id="modal" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close-modal" id="closeModal" aria-label="Close">×</button><div class="eyebrow yellow">REVIEW-READY DOSSIER</div><h2 id="modalTitle">Your task dossier is ready</h2><p>Reality Check has packaged the workflow state, evidence links, validation results and one clearly marked unresolved issue for expert review.</p><div class="dossier-preview"><div><span>COMPLETION</span><strong>67%</strong></div><div><span>EVIDENCE</span><strong>5 linked</strong></div><div><span>ISSUES</span><strong class="orange-text">1 open</strong></div></div><div class="modal-actions"><button class="ghost-btn" id="cancelModal">Keep editing</button><button class="primary-btn" id="downloadBtn"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg>Download dossier</button></div></div></div>
+    <input type="file" id="fileInput" accept="image/*,audio/*,.pdf,.doc,.docx" hidden />
+    <script src="app.js"></script>
+  </body>
+</html>
+
