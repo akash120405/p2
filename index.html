@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#191b23" />
+    <meta name="theme-color" content="#191716" />
     <meta name="description" content="Field Task Reality Check - a review-ready voice and vision copilot for frontline workers." />
     <title>Field Task Reality Check</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -19,7 +19,7 @@
           <span><strong>reality</strong><small>CHECK / FIELD COPILOT</small></span>
         </a>
         <div class="topbar-right">
-          <span class="live-status"><i></i> Demo mode</span>
+          <span class="live-status"><i></i> Secure workspace</span>
           <button class="icon-btn" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><b></b></button>
           <div class="avatar" aria-label="Signed in as Asha Rao">AR</div>
         </div>
@@ -43,6 +43,13 @@
           <section class="hero-row">
             <div><div class="eyebrow"><span class="eyebrow-dot"></span> FIELD TASK / FT-2048 <span class="muted">•</span> <span class="mono">LIVE SESSION</span></div><h1>Good morning, Asha <span class="wave">✦</span></h1><p>Let's turn today's field notes into a clear, review-ready task dossier.</p></div>
             <div class="hero-actions"><button class="ghost-btn" id="resetBtn"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.5M4 4v4.5h4.5"/></svg>Reset demo</button><button class="primary-btn" id="generateTop"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg>Generate dossier</button></div>
+          </section>
+
+          <section class="copilot-command" id="copilot">
+            <div class="copilot-orb"><span></span><i></i><b></b></div>
+            <div class="copilot-copy"><span class="eyebrow">REALITY CHECK COPILOT</span><strong>What do you need to verify?</strong><small>Ask in plain English, Hindi, or a mix. Your answer stays tied to this task.</small></div>
+            <div class="copilot-input-wrap"><input id="copilotInput" type="text" placeholder="e.g. What is still blocking handover?" autocomplete="off" /><button id="askCopilot" aria-label="Ask Reality Check"><svg viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></button></div>
+            <div class="copilot-chips"><button data-prompt="Summarise the current blockers">Summarise blockers</button><button data-prompt="Which evidence needs to be recaptured?">Recapture evidence</button><button data-prompt="Prepare this for an expert reviewer">Prepare for review</button></div>
           </section>
 
           <section class="metrics-grid" aria-label="Session status">
@@ -71,9 +78,14 @@
                 <article class="evidence-card missing-card"><div class="evidence-preview preview-missing"><span class="preview-label">PHOTO 03</span><div class="blur-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 15l3-3 2 2 2-3 3 4"/><circle cx="9" cy="9" r="1.2"/></svg></div><span>Image is blurred</span></div><div class="evidence-body"><div><strong>Safety label</strong><small class="orange-text">Needs a clearer image</small></div><span class="confidence low">42%</span></div></article>
                 <button class="add-evidence" id="addEvidence"><span>+</span><strong>Add evidence</strong><small>Photo, voice note or document</small></button>
               </div>
+              <div class="insight-grid">
+                <article class="panel issue-panel"><div class="panel-header compact"><div><div class="eyebrow yellow">NEXT BEST ACTION</div><h2>Make the label legible</h2></div><span class="priority-badge">P1</span></div><p class="insight-copy">Recapture Photo 03 in daylight. The installation date is the only unresolved field in this task.</p><div class="action-progress"><span><i style="width:72%"></i></span><b>72%</b></div><div class="action-foot"><span>Owner <strong>Asha Rao</strong></span><button class="small-brown-btn" id="startAction">Start action <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div></article>
+                <article class="panel timeline-panel"><div class="panel-header compact"><div><div class="eyebrow yellow">SESSION TIMELINE</div><h2>Evidence trail</h2></div><span class="rule-count">8 events</span></div><div class="timeline"><div><i class="tl-dot done"></i><span><strong>Site identity matched</strong><small>Photo 01 · 09:41</small></span></div><div><i class="tl-dot done"></i><span><strong>Power note transcribed</strong><small>Audio 02 · 09:44</small></span></div><div><i class="tl-dot warn"></i><span><strong>Blur detected</strong><small>Photo 03 · 09:46</small></span></div></div></article>
+              </div>
             </div>
 
             <aside class="right-column">
+              <div class="panel case-panel"><div class="case-top"><span class="case-id">FT-2048</span><span class="case-state"><i></i> Active</span></div><h2>Retail kiosk installation</h2><p>Shivaji Market <span>·</span> Pune, Maharashtra</p><div class="case-stats"><span><b>03</b> checklist items</span><span><b>05</b> evidence links</span><span><b>01</b> open issue</span></div></div>
               <div class="panel review-panel" id="dossier"><div class="panel-header"><div><div class="eyebrow yellow">LIVE REVIEW</div><h2>Reality check</h2></div><span class="score-ring"><b>84</b><small>/100</small></span></div><div class="review-summary"><div class="summary-icon"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></div><div><strong>Mostly ready for review</strong><p>Two task steps are supported. One observation needs clarification before handover.</p></div></div><div class="review-list"><div><span class="review-dot good"></span><span>Mandatory fields present</span><b>Pass</b></div><div><span class="review-dot good"></span><span>Evidence linked to facts</span><b>Pass</b></div><div class="review-row-warning" id="contradictionRow"><span class="review-dot warn"></span><span>Safety date is readable</span><b>Review</b><button class="inline-action" id="resolveBtn">Resolve</button></div><div><span class="review-dot neutral"></span><span>Expert escalation needed</span><b>No</b></div></div><button class="wide-btn" id="reviewBtn">Review unresolved issue <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
               <div class="panel signal-panel"><div class="panel-header compact"><div><div class="eyebrow yellow">VOICE SIGNAL</div><h2>Understood in Hinglish</h2></div><span class="signal-live"><i></i> Listening</span></div><div class="transcript"><div class="quote-mark">“</div><p>Light green hai, network bhi aa raha hai. <em>Label thoda blur hai, main dobara photo leti hoon.</em></p><div class="transcript-meta"><span><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7v10m8-10v10M5 10v4m14-4v4"/></svg> Audio 02</span><span>Hindi + English</span><span>00:18</span></div></div><div class="language-row"><span class="language-chip">HI</span><span class="language-chip">EN</span><span class="language-chip muted-chip">Noise 12%</span><button class="more-btn" aria-label="Transcript options">•••</button></div></div>
               <div class="panel rules-panel"><div class="panel-header compact"><div><div class="eyebrow yellow">VALIDATION RULES</div><h2>Deterministic checks</h2></div><span class="rule-count">3 / 3 active</span></div><div class="rule-list"><label><span class="rule-check checked"><input type="checkbox" checked /><i></i></span><span><strong>Required evidence</strong><small>Every field must have a source</small></span></label><label><span class="rule-check checked"><input type="checkbox" checked /><i></i></span><span><strong>Contradiction scan</strong><small>Flag conflicting observations</small></span></label><label><span class="rule-check checked"><input type="checkbox" checked /><i></i></span><span><strong>Authority boundary</strong><small>Escalate regulated conclusions</small></span></label></div></div>
