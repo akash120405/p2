@@ -116,3 +116,57 @@ $$('.side-nav a').forEach((link) => link.addEventListener('click', () => {
   link.classList.add('active');
 }));
 
+const copilotInput = $('#copilotInput');
+const askCopilot = $('#askCopilot');
+const copilotHint = $('.copilot-copy small');
+
+async function runCopilot(prompt) {
+  const question = (prompt || copilotInput.value).trim();
+  if (!question) {
+    copilotInput.focus();
+    return;
+  }
+  askCopilot.disabled = true;
+  askCopilot.style.opacity = '.55';
+  copilotHint.textContent = 'Checking the task evidence and validation rules...';
+  try {
+    const response = await fetch('/api/reality-check', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: question,
+        context: {
+          task: 'Retail kiosk installation',
+          location: 'Shivaji Market, Pune',
+          completion: Math.round((state.completed / 3) * 100),
+          confidence: state.confidence,
+          openIssues: state.issues,
+          evidence: state.evidence,
+        },
+      }),
+    });
+    const data = await response.json();
+    copilotHint.textContent = data.reply || 'The current blocker is Photo 03: recapture the safety label in daylight.';
+    showToast(data.source === 'vercel-ai' ? 'Copilot answered using the secured Vercel AI gateway.' : 'Copilot answered from the task rules.');
+  } catch (error) {
+    copilotHint.textContent = 'The current blocker is Photo 03: recapture the safety label in daylight.';
+    showToast('Copilot is in safe offline mode.');
+  } finally {
+    askCopilot.disabled = false;
+    askCopilot.style.opacity = '1';
+  }
+}
+
+askCopilot.addEventListener('click', () => runCopilot());
+copilotInput.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') runCopilot();
+});
+$$('.copilot-chips button').forEach((chip) => chip.addEventListener('click', () => {
+  copilotInput.value = chip.dataset.prompt;
+  runCopilot(chip.dataset.prompt);
+}));
+$('#startAction').addEventListener('click', () => {
+  $('#captureBtn').click();
+  showToast('Capture mode opened for the safety label.');
+});
+
